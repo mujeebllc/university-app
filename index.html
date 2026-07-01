@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ApplyBridge - University Match Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Application workspace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <h1>ApplyBridge</h1>
+            <p>UK and Germany tech admissions</p>
+          </div>
+        </div>
+
+        <nav class="steps" aria-label="Workflow">
+          <a href="#profile" class="step-link active">Profile</a>
+          <a href="#matches" class="step-link">Matches</a>
+          <a href="#documents" class="step-link">Documents</a>
+          <a href="#email" class="step-link">Email</a>
+        </nav>
+
+        <section class="notice">
+          <h2>Approval required</h2>
+          <p>No email, upload, or submission happens without your final confirmation.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Admissions assistant</p>
+            <h2>Find realistic tech university options</h2>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Reset</button>
+        </header>
+
+        <section class="panel profile-panel" id="profile" aria-labelledby="profileTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2 id="profileTitle">Student profile</h2>
+            </div>
+            <p>Enter your details once. The matcher ranks programs and explains risks.</p>
+          </div>
+
+          <form id="profileForm" class="profile-form">
+            <label>
+              Full name
+              <input name="studentName" autocomplete="name" value="Muhammad Student">
+            </label>
+
+            <label>
+              Current qualification
+              <select name="qualification">
+                <option value="high-school">High school / A-levels / FSc</option>
+                <option value="bachelor" selected>Bachelor degree</option>
+                <option value="master">Master degree</option>
+              </select>
+            </label>
+
+            <label>
+              GPA or percentage
+              <input name="gpa" type="number" min="0" max="100" step="0.1" value="72">
+            </label>
+
+            <label>
+              English test
+              <select name="englishType">
+                <option value="ielts" selected>IELTS</option>
+                <option value="toefl">TOEFL</option>
+                <option value="none">Not taken yet</option>
+              </select>
+            </label>
+
+            <label>
+              English score
+              <input name="englishScore" type="number" min="0" max="120" step="0.5" value="6.5">
+            </label>
+
+            <label>
+              Target degree
+              <select name="degreeLevel">
+                <option value="bachelor">Bachelor</option>
+                <option value="master" selected>Master</option>
+              </select>
+            </label>
+
+            <label>
+              Subject interest
+              <select name="subject">
+                <option value="computer science" selected>Computer science</option>
+                <option value="data science">Data science</option>
+                <option value="artificial intelligence">Artificial intelligence</option>
+                <option value="cybersecurity">Cybersecurity</option>
+                <option value="software engineering">Software engineering</option>
+              </select>
+            </label>
+
+            <label>
+              Annual tuition budget
+              <input name="budget" type="number" min="0" step="500" value="18000">
+            </label>
+
+            <label>
+              Preferred country
+              <select name="country">
+                <option value="any" selected>UK or Germany</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Germany">Germany</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>Available documents</legend>
+              <label class="check"><input type="checkbox" name="docs" value="Passport" checked> Passport</label>
+              <label class="check"><input type="checkbox" name="docs" value="Transcript" checked> Transcript</label>
+              <label class="check"><input type="checkbox" name="docs" value="CV" checked> CV</label>
+              <label class="check"><input type="checkbox" name="docs" value="English test report" checked> English test report</label>
+              <label class="check"><input type="checkbox" name="docs" value="Statement of purpose"> Statement of purpose</label>
+              <label class="check"><input type="checkbox" name="docs" value="Recommendation letters"> Recommendation letters</label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">Find matches</button>
+          </form>
+        </section>
+
+        <section class="panel results-panel" id="matches" aria-labelledby="matchesTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2 id="matchesTitle">Program matches</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Country filter">
+              <button class="filter active" type="button" data-filter="all">All</button>
+              <button class="filter" type="button" data-filter="United Kingdom">UK</button>
+              <button class="filter" type="button" data-filter="Germany">Germany</button>
+            </div>
+          </div>
+          <div id="matchSummary" class="summary-strip" aria-live="polite"></div>
+          <div id="programList" class="program-list"></div>
+        </section>
+
+        <section class="two-column">
+          <section class="panel" id="documents" aria-labelledby="docsTitle">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2 id="docsTitle">Document checklist</h2>
+              </div>
+            </div>
+            <div id="documentChecklist" class="document-list"></div>
+          </section>
+
+          <section class="panel" id="email" aria-labelledby="emailTitle">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Step 4</p>
+                <h2 id="emailTitle">Email draft</h2>
+              </div>
+              <button class="ghost-button" id="copyEmailButton" type="button">Copy</button>
+            </div>
+            <textarea id="emailDraft" spellcheck="true" aria-label="Admissions email draft"></textarea>
+            <label class="approval">
+              <input type="checkbox" id="approvalCheck">
+              I reviewed this draft and approve sending it manually.
+            </label>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
